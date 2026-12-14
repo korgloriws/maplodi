@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/local.css" />
+    <title>Validar Documento</title>
+</head>
+<body class="app-layout">
+    <!-- ================= CABEÇALHO ================= -->
+    <header class="app-header">
+        <form onsubmit="return false;">
+            <div class="container-fluid">
+                <div class="row align-items-center py-2">
+                    <div class="col-8 col-md-6 d-flex align-items-center mb-2 mb-md-0">
+                        <img src="images/logo.png" alt="logo" class="header-logo-principal me-3">
+                        <div style="margin-left: 5px">
+                            <h3 class="titulo-principal">Verificação de documentos</h3>
+                            <p class="subtitulo">Valide diplomas, históricos ou currículos escolares</p>
+                        </div>
+                    </div>
+
+                    <!-- Botões (desktop) -->
+                    <div class="col-md-5 d-none d-md-flex justify-content-end">
+                        <div class="botaoCollapse d-flex gap-2">
+                            <button type="button" data-acao="BaixarDiplomasAnulados" class="btn btn-outline-primary btn-sm">
+                                <i class="fa-regular fa-file-lines me-1"></i>
+                                <span>Baixar diplomas anulados</span>
+                            </button>
+                            <button type="button" data-acao="InformacoesDiploma" class="btn btn-outline-primary btn-sm">
+                                <i class="fa-regular fa-file-lines me-1"></i>
+                                <span>Consultar registro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1 d-none d-md-flex justify-content-end">
+                        <img src="images/protecao.png" alt="Protecao" class="protecao">
+                    </div>
+
+                    <!-- Menu (mobile) -->
+                    <div class="col-4 d-md-none d-flex justify-content-end align-items-center">
+                        <img src="images/protecao.png" alt="Protecao" class="protecao me-2">
+                        <button class="btn btn-outline-primary" type="button" data-toggle="collapse"
+                                data-target="#collapseCard" aria-expanded="false" aria-controls="collapseCard">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row d-md-none">
+                    <div class="col-12">
+                        <div class="collapse mt-2" id="collapseCard">
+                            <div class="card card-body">
+                                <button type="button" data-acao="BaixarDiplomasAnulados" class="btn btn-outline-primary mb-2">
+                                    <i class="fa-regular fa-file-lines me-2"></i>
+                                    Baixar diplomas anulados
+                                </button>
+                                <button type="button" data-acao="InformacoesDiploma" class="btn btn-outline-primary">
+                                    <i class="fa-regular fa-file-lines me-2"></i>
+                                    Consultar registro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </header>
+
+    <!-- ================= BARRA DE LOGOS ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark row justify-content-center navbar-header" style="margin-top:5px;">
+        <div class="container row justify-content-center">
+            <img src="images/logoAnhanguera.png" alt="logoAnhanguera" class="header-logo d-none d-lg-block">
+            <img src="images/logoUnopar.png" alt="logoUnopar" class="header-logo d-none d-lg-block">
+            <img src="images/logoPitagoras.png" alt="logoPitagoras" class="header-logo d-none d-lg-block">
+            <img src="images/logoUnic.png" alt="logoUnic" class="header-logo d-none d-lg-block">
+            <img src="images/logoUnime.png" alt="logoUnime" class="header-logo d-none d-lg-block">
+            <img src="images/logoUniderp.png" alt="logoUniderp" class="header-logo d-none d-lg-block">
+            <img src="images/logoAmpli.png" alt="logoAmpli" class="header-logo d-none d-lg-block">
+        </div>
+    </nav>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main role="main" class="app-main container">
+        <div class="container-fluid pt-5" style="font-family: Roboto;">
+
+            <div id="loadingOverlay" role="status" aria-live="assertive" aria-label="Processando sua solicitação">
+                <div class="loading-spinner-overlay"></div>
+                <p class="loading-message">Processando sua solicitação...</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-md-12">
+                    <div class="card">
+                        <div class="card-body justify-content-center">
+                            <div class="row justify-content-center">
+                                <h5 style="font-size: 1.85rem">Consulte a validação de seu documento</h5>
+                            </div>
+                            <div class="row justify-content-center">
+                                <span class="span-subtitulo">
+                                    Insira o código de validação do documento abaixo.
+                                </span>
+                            </div>
+
+                            <div class="row justify-content-center mt-4">
+                                <div class="input-group col-md-6">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" id="inputGroupPrepend">
+                                            <img src="images/chave.png" alt="Ícone" class="icone-check">
+                                        </span>
+                                    </div>
+                                    <input type="text" id="codeInput" class="form-control input-code"
+                                           placeholder="Digite aqui o código de validação do documento"
+                                           aria-describedby="inputGroupPrepend" />
+                                </div>
+
+                                <div class="col-12 text-center" id="errorContainer"></div>
+
+                                <div class="form-group text-center col-md-4 pt-3 mt-4">
+                                    <button type="button" id="submitBtn" class="btn btn-primary button-verificar" disabled>
+                                        Verificar<img src="images/arrow_forward.png" alt="Seta" class="icone-arrow">
+                                    </button>
+                                </div>
+
+                                <!-- reCAPTCHA simulado (o real exige chave vinculada ao domínio) -->
+                                <div class="form-group d-flex align-items-center justify-content-center col-md-12">
+                                    <div class="fake-recaptcha" id="recaptchaId">
+                                        <label class="fake-recaptcha-box">
+                                            <input type="checkbox" id="fakeCaptchaCheck">
+                                            <span class="fake-recaptcha-text">Não sou um robô</span>
+                                        </label>
+                                        <div class="fake-recaptcha-brand">
+                                            <img src="images/recaptcha_logo.png" alt="reCAPTCHA" class="fake-recaptcha-logo">
+                                            <small>reCAPTCHA</small>
+                                            <small class="fake-recaptcha-links">Privacidade - Termos</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= RODAPÉ (mobile) ================= -->
+    <footer class="footer-container text-center bg-light navbar-dark py-3 d-lg-none">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-3 text-center"><img src="images/logoAnhanguera.png" alt="logoAnhanguera" class="header-logo footer-logo"></div>
+                <div class="col-3 text-center"><img src="images/logoUnopar.png" alt="logoUnopar" class="header-logo footer-logo"></div>
+                <div class="col-3 text-center"><img src="images/logoPitagoras.png" alt="logoPitagoras" class="header-logo footer-logo"></div>
+                <div class="col-3 text-center"><img src="images/logoUnic.png" alt="logoUnic" class="header-logo footer-logo"></div>
+            </div>
+            <div class="row justify-content-center mt-2">
+                <div class="col-4 text-center"><img src="images/logoUnime.png" alt="logoUnime" class="header-logo footer-logo"></div>
+                <div class="col-4 text-center"><img src="images/logoUniderp.png" alt="logoUniderp" class="header-logo footer-logo"></div>
+                <div class="col-4 text-center"><img src="images/logoAmpli.png" alt="logoAmpli" class="header-logo footer-logo"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

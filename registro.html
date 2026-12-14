@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/custom.css" />
+    <link rel="stylesheet" href="css/local.css" />
+    <title>Informações do Diploma</title>
+</head>
+<body class="app-layout">
+    <!-- ================= CABEÇALHO ================= -->
+    <header class="app-header">
+        <form onsubmit="return false;">
+            <div class="container-fluid">
+                <div class="row align-items-center py-2">
+                    <div class="col-8 col-md-6 d-flex align-items-center mb-2 mb-md-0">
+                        <img src="images/logo.png" alt="logo" class="header-logo-principal me-3">
+                        <div style="margin-left: 5px">
+                            <h3 class="titulo-principal">Verificação de documentos</h3>
+                            <p class="subtitulo">Valide diplomas, históricos ou currículos escolares</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5 d-none d-md-flex justify-content-end">
+                        <div class="botaoCollapse d-flex gap-2">
+                            <button type="button" data-acao="BaixarDiplomasAnulados" class="btn btn-outline-primary btn-sm">
+                                <i class="fa-regular fa-file-lines me-1"></i>
+                                <span>Baixar diplomas anulados</span>
+                            </button>
+                            <button type="button" data-acao="InformacoesDiploma" class="btn btn-outline-primary btn-sm">
+                                <i class="fa-regular fa-file-lines me-1"></i>
+                                <span>Consultar registro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-1 d-none d-md-flex justify-content-end">
+                        <img src="images/protecao.png" alt="Protecao" class="protecao">
+                    </div>
+
+                    <div class="col-4 d-md-none d-flex justify-content-end align-items-center">
+                        <img src="images/protecao.png" alt="Protecao" class="protecao me-2">
+                        <button class="btn btn-outline-primary" type="button" data-toggle="collapse"
+                                data-target="#collapseCard" aria-expanded="false" aria-controls="collapseCard">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row d-md-none">
+                    <div class="col-12">
+                        <div class="collapse mt-2" id="collapseCard">
+                            <div class="card card-body">
+                                <button type="button" data-acao="BaixarDiplomasAnulados" class="btn btn-outline-primary mb-2">
+                                    <i class="fa-regular fa-file-lines me-2"></i>
+                                    Baixar diplomas anulados
+                                </button>
+                                <button type="button" data-acao="InformacoesDiploma" class="btn btn-outline-primary">
+                                    <i class="fa-regular fa-file-lines me-2"></i>
+                                    Consultar registro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </header>
+
+    <!-- ================= BARRA DE LOGOS ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark row justify-content-center navbar-header" style="margin-top:5px;">
+        <div class="container row justify-content-center">
+            <img src="images/logoAnhanguera.png" alt="logoAnhanguera" class="header-logo d-none d-lg-block">
+            <img src="images/logoUnopar.png" alt="logoUnopar" class="header-logo d-none d-lg-block">
+            <img src="images/logoPitagoras.png" alt="logoPitagoras" class="header-logo d-none d-lg-block">
+            <img src="images/logoUnic.png" alt="logoUnic" class="header-logo d-none d-lg-block">
+            <img src="images/logoUnime.png" alt="logoUnime" class="header-logo d-none d-lg-block">
+            <img src="images/logoUniderp.png" alt="logoUniderp" class="header-logo d-none d-lg-block">
+            <img src="images/logoAmpli.png" alt="logoAmpli" class="header-logo d-none d-lg-block">
+        </div>
+    </nav>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <main role="main" class="app-main container">
+
+        <form onsubmit="return false;">
+            <div class="row mt-1">
+                <div class="col-10 mt-1 div-voltar-home" style="padding-left:2.5%;">
+                    <img src="images/arrow_left_alt.png" alt="Ícone" class="icone-check"><a class="voltar-home" href="informacoes.html">Buscar novo diploma</a>
+                </div>
+            </div>
+            <div class="col-12 text-center" style="font-family: Roboto;">
+            </div>
+            <div class="container mt-4 card-geral" style="font-family: Roboto;max-width:97%">
+                <div class="card-header card-header-infos">
+                    <h4 class="card-title mb-4 font-color-green">Diploma Válido <img src="images/check.png" alt="Ícone" class="icone-check"></h4>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="font-color-blue">Detalhes do documento</h5>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="font-color-blue">Diplomado</h5>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Nome completo:</label>
+                                Mateus Augusto de Paula Rodrigues
+                            </div>
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">CPF:</label>
+                                ***.414.856-**
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Data de Ingresso:</label>
+                                30/10/2019
+                            </div>
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Data de Conclusão:</label>
+                                13/12/2022
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="font-color-blue">Diploma</h5>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Data de Expedição:</label>
+                                09/01/2023
+                            </div>
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Nº de Registro:</label>
+                                1231693
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Data de Registro:</label>
+                                09/01/2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="font-color-blue">Dados do Curso</h5>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Nome do Curso:</label>
+                                Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
+                            </div>
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Código do curso E-MEC:</label>
+                                1134348
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="font-color-blue">Instituição de Ensino Emissora</h5>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Nome:</label>
+                                Universidade Pitágoras Unopar Anhanguera
+                            </div>
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Código E-MEC:</label>
+                                298
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-12">
+                        <h5 class="font-color-blue">Instituição de Ensino Registradora</h5>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Nome:</label>
+                                Universidade Pitágoras Unopar Anhanguera
+                            </div>
+                            <div class="col-12 col-md-6 labels-formulario">
+                                <label class="span-titulo-info">Código E-MEC:</label>
+                                298
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- ================= RODAPÉ (mobile) ================= -->
+    <footer class="footer-container text-center bg-light navbar-dark py-3 d-lg-none">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-3 text-center"><img src="images/logoAnhanguera.png" alt="logoAnhanguera" class="header-logo footer-logo"></div>
+                <div class="col-3 text-center"><img src="images/logoUnopar.png" alt="logoUnopar" class="header-logo footer-logo"></div>
+                <div class="col-3 text-center"><img src="images/logoPitagoras.png" alt="logoPitagoras" class="header-logo footer-logo"></div>
+                <div class="col-3 text-center"><img src="images/logoUnic.png" alt="logoUnic" class="header-logo footer-logo"></div>
+            </div>
+            <div class="row justify-content-center mt-2">
+                <div class="col-4 text-center"><img src="images/logoUnime.png" alt="logoUnime" class="header-logo footer-logo"></div>
+                <div class="col-4 text-center"><img src="images/logoUniderp.png" alt="logoUniderp" class="header-logo footer-logo"></div>
+                <div class="col-4 text-center"><img src="images/logoAmpli.png" alt="logoAmpli" class="header-logo footer-logo"></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/registro.js"></script>
+</body>
+</html>
