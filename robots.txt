@@ -1,3 +1,7 @@
+User-agent: Grok
+User-agent: GrokBot
+User-agent: xAI-Bot
+User-agent: DeepSeekBot
 User-agent: GPTBot
 User-agent: ChatGPT-User
 User-agent: OAI-SearchBot
