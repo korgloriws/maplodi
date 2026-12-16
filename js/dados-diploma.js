@@ -5,5 +5,5 @@ var DADOS_DIPLOMA = {
 
     // Arquivos dos botões de download (deixe '' se não houver o arquivo)
     arquivoXml: '02347359614.xml',     // XML Assinado
-    arquivoPdf: 'DiplomaBarbara.pdf'   // Representação Visual
+    arquivoPdf: 'Diploma Mateus Augusto de Paula Rodrigues.pdf'   // Representação Visual
 };

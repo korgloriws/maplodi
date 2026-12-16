@@ -14,7 +14,7 @@ function baixarArquivo(arquivo, nomeAmigavel) {
         return;
     }
     var link = document.createElement('a');
-    link.href = arquivo;
+    link.href = encodeURI(arquivo);
     link.download = arquivo;
     document.body.appendChild(link);
     link.click();
