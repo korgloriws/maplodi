@@ -1,6 +1,6 @@
 // Tela "Informações do Diploma" (recriação didática, sem backend).
-var REGISTRO_TESTE = '1231693';
-var DATA_COLACAO_TESTE = '2022-12-13'; // valor do <input type="date"> = 13/12/2022
+var REGISTRO_TESTE = '1236129';
+var DATA_COLACAO_TESTE = '2023-01-08'; // valor do <input type="date"> = 08/01/2023
 
 document.getElementById('formInformacoes').addEventListener('submit', function (e) {
     e.preventDefault(); // o navegador já validou os campos "required"
