@@ -9,23 +9,15 @@ var originalBtnContent = '';
 
 var submitBtn = document.getElementById('submitBtn');
 var codeInput = document.getElementById('codeInput');
-var captchaBtn = document.getElementById('captchaBtn');
+var captchaCheck = document.getElementById('fakeCaptchaCheck');
 
-var codigoNaUrl = new URLSearchParams(window.location.search).get('code');
-codeInput.value = (codigoNaUrl || CODIGO_TESTE).trim();
-
-captchaBtn.addEventListener('click', function () {
-    var marcado = captchaBtn.getAttribute('aria-pressed') === 'true';
-    if (marcado) {
-        captchaBtn.setAttribute('aria-pressed', 'false');
-        captchaBtn.classList.remove('is-checked');
+// --- reCAPTCHA simulado ---
+captchaCheck.addEventListener('change', function () {
+    if (captchaCheck.checked) {
+        onRecaptchaSuccess('token-simulado');
+    } else {
         onRecaptchaExpired();
-        return;
     }
-    captchaBtn.setAttribute('aria-pressed', 'true');
-    captchaBtn.classList.add('is-checked');
-    onRecaptchaSuccess('token-simulado');
-    clearError();
 });
 
 function onRecaptchaSuccess(token) {
@@ -36,8 +28,7 @@ function onRecaptchaSuccess(token) {
 function onRecaptchaExpired() {
     recaptchaToken = '';
     submitBtn.disabled = true;
-    captchaBtn.setAttribute('aria-pressed', 'false');
-    captchaBtn.classList.remove('is-checked');
+    captchaCheck.checked = false;
 }
 
 // --- Utilitários de UI ---
